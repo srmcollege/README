@@ -1,0 +1,201 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+df = pd.read_csv("D:\\Aishwarya Tembkar\\DS\\csv file\\student.csv")
+print(df.head())
+
+#Remove grade letter from Age column(e.g,"13" C" ->13)
+df['Age'] = df['Age'].astype(str).str.split().str[0].astype(int)
+
+#Check for missing values
+print(df.isnull().sum())
+====================================================================================
+
+#Visualization1
+plt.figure()
+sns.countplot(x='Gender' , data=df)
+plt.title("Gender distribution of students")
+plt.xlabel("Gender")
+plt.ylabel("Number of students")
+plt.show()
+====================================================================================
+
+#Visualization2
+subjects = ['Science', 'English', 'History', 'Maths']
+avg_marks = df[subjects].mean()
+plt.figure()
+avg_marks.plot(kind = 'bar')
+plt.title("Average marks in Each Subjects")
+plt.xlabel("Subjects")
+plt.ylabel("Average")
+plt.show()
+====================================================================================
+
+#Visualization3
+plt.figure()
+sns.boxplot(data=df[subjects])
+plt.title("Marks Distribution Across subjects")
+plt.xlabel("Subjects")
+plt.ylabel("Marks")
+plt.show()
+====================================================================================
+
+#Visualization4
+plt.figure()
+sns.barplot(x='Gender', y='Maths', data=df)
+plt.title("Gender wise performance in maths")
+plt.show()
+====================================================================================
+
+#Visualization5
+plt.figure()
+sns.scatterplot(x='Age', y='Maths', hue='Gender', data=df)
+plt.title("Age vs Maths marks")
+plt.show()
+====================================================================================
+
+#Visualization6
+df['Total'] = df[subjects].sum(axis=1)
+top_students = df.sort_values(by = 'Total', ascending = False).head(5)
+
+plt.figure()
+sns.barplot(x='Name' ,y='Total', data=top_students)
+plt.title("Top 5 performing students")
+plt.xticks(rotation=45)
+plt.show()
+====================================================================================
+
+#StoryTelling
+plt.figure(figsize=(10,6))
+sns.heatmap(df[subjects].corr(), annot=True, cmap="coolwarm")
+plt.title("Correlation Between Subjects")
+plt.show()
+
+====================================================================================
+
+#Line chart
+import matplotlib.pyplot as plt
+
+x = [10,20,30,40]
+y = [20,25,35,60]
+
+plt.plot(x,y)
+plt.title("Line Chart")
+plt.ylabel('Y-Axis')
+plt.xlabel('X-Axis')
+plt.show()
+====================================================================================
+
+#Bar chart
+import matplotlib.pyplot as plt
+import numpy as np
+x = ['Thur','Fri','Sat','Sun']
+y = [400, 350, 300, 450]
+
+plt.bar(x,y)
+plt.title("Bar Chart")
+plt.ylabel('Day')
+plt.xlabel('Total Bill')
+plt.show()
+====================================================================================
+
+#Pie chart
+import matplotlib.pyplot as plt
+import pandas as pd
+
+cars = ['AUDI','BMW','FORD','TESLA','JAGUAR']
+data = [23, 10, 35, 20,12]
+
+plt.pie(data, labels=cars)
+plt.title("Pie Chart")
+plt.show()
+====================================================================================
+
+#BoxPlot
+import matplotlib.pyplot as plt
+import pandas as pd
+
+
+data = [[23, 10, 35, 20,12],
+        [30,14,10,46,12],
+        [10,26,13,12,10]]
+
+plt.boxplot(data)
+plt.xlabel("Groups")
+plt.ylabel("Values")
+plt.title("Box plot")
+plt.show()
+====================================================================================
+
+#Histogram
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+df = pd.read_csv("D:\\Aishwarya Tembkar\\DS\\csv file\\student.csv")
+print(df.head())
+
+plt.hist(df["Maths"], bins=10, color="skyblue", edgecolor="black")
+plt.title("Histogram of Maths Marks")
+plt.xlabel("Marks")
+plt.ylabel("Frequency")
+plt.show()
+
+
+====================================================================================
+
+###Scatter plot
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# reading the database
+data = pd.read_csv("/content/student1.csv")
+
+# Scatter plot with day against tip
+plt.scatter(data['RollNo'], data['Total'], c=data['Sub1'], s=data['Percentage' ])
+
+# Adding Title to the Plot
+plt.title("Scatter Plot")
+
+# Setting the X and Y labels
+plt.xlabel('RollNO')
+plt.ylabel('Total')
+
+plt.colorbar()
+
+plt.show()
+
+====================================================================================
+
+#Mean
+import pandas as pd
+#read the csv file
+df = pd.read_csv("/content/student.csv")
+
+#Calculate and print mean value
+mean_value = df ['Percentage' ] .mean ()
+print ("Mean Value:", mean_value)
+
+====================================================================================
+
+#Median
+import pandas as pd
+#Read the csv file
+df = pd.read_csv("/content/student.csv")
+#calculate and print mean value
+median_value = df ['Percentage' ] .median ()
+print ("Median Value:" , median_value)
+
+====================================================================================
+
+#Mode
+import pandas as pd
+#Read the csv file
+df = pd. read_csv("/content/student.csv")
+#calculate and print mode value
+mode_value = df [ 'Percentage' ] . mode ()
+print ("Mode Value:" , mode_value)
+
+====================================================================================
+

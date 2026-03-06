@@ -1,0 +1,309 @@
+#IRIS Database
+#==============================================================================
+import numpy as np
+import pandas as pd
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LogisticRegression
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score, confusion_matrix, classification_report
+
+# Load dataset
+iris = load_iris()
+
+# Convert to DataFrame
+iris_df = pd.DataFrame(
+    data=np.c_[iris['data'], iris['target']],
+    columns=iris['feature_names'] + ['target']
+)
+
+print(iris_df)
+
+# Convert to binary classification (remove class 2)
+binary_df = iris_df[iris_df['target'] != 2]
+
+x = binary_df.drop('target', axis=1)
+y = binary_df['target']
+
+# Split data
+x_train, x_test, y_train, y_test = train_test_split(
+    x, y, test_size=0.2, random_state=42
+)
+
+# ---------------- Logistic Regression ----------------
+logistic_model = LogisticRegression()
+logistic_model.fit(x_train, y_train)
+
+y_pred_logistic = logistic_model.predict(x_test)
+
+print("\nLogistic Regression Metrics")
+print("Accuracy:", accuracy_score(y_test, y_pred_logistic))
+print("Precision:", precision_score(y_test, y_pred_logistic))
+print("Recall:", recall_score(y_test, y_pred_logistic))
+
+print("\nClassification Report (Logistic)")
+print(classification_report(y_test, y_pred_logistic))
+
+# ---------------- Decision Tree ----------------
+decision_tree_model = DecisionTreeClassifier()
+decision_tree_model.fit(x_train, y_train)
+
+y_pred_tree = decision_tree_model.predict(x_test)
+
+print("\nDecision Tree Metrics")
+print("Accuracy:", accuracy_score(y_test, y_pred_tree))
+print("Precision:", precision_score(y_test, y_pred_tree))
+print("Recall:", recall_score(y_test, y_pred_tree))
+
+print("\nClassification Report (Decision Tree)")
+print(classification_report(y_test, y_pred_tree))
+
+# Confusion Matrix
+cm = confusion_matrix(y_test, y_pred_tree)
+print("\nConfusion Matrix (Decision Tree)")
+print(cm)
+
+#==============================================================================
+#Dibetis Database
+
+from numpy.random import logistic
+import numpy as np
+import pandas as pd
+from sklearn.datasets import load_diabetes
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LogisticRegression
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score, confusion_matrix, classification_report
+# Load diabetes dataset
+diabetes = load_diabetes()
+# Create dataframe
+diabetes_df = pd.DataFrame( data=np.c_[diabetes['data'], diabetes['target']],
+    columns=diabetes['feature_names'] + ['target'])
+print(diabetes_df)
+# Convert regression target into binary classification
+# 1 = above median, 0 = below or equal median
+median_value = diabetes_df['target'].median()
+diabetes_df['target'] = (diabetes_df['target'] > median_value).astype(int)
+x = diabetes_df.drop('target', axis=1)
+y = diabetes_df['target']
+# Train test split
+x_train, x_test, y_train, y_test = train_test_split(x, y, test_size=0.2, random_state=42)
+# Logistic Regression
+logistic_model = LogisticRegression(max_iter=1000)
+logistic_model.fit(x_train, y_train)
+y_pred_logistic = logistic_model.predict(x_test)
+print("Logistic Regression Metrics")
+print("Accuracy: ", accuracy_score(y_test, y_pred_logistic))
+print("Precision: ", precision_score(y_test, y_pred_logistic))
+print("Recall: ", recall_score(y_test, y_pred_logistic))
+print("\nClassification Report")
+print(classification_report(y_test, y_pred_logistic))
+# Decision Tree
+decision_tree_model = DecisionTreeClassifier()
+decision_tree_model.fit(x_train, y_train)
+y_pred_tree = decision_tree_model.predict(x_test)
+print("\nDecision Tree Metrics")
+print("Accuracy: ", accuracy_score(y_test, y_pred_tree))
+print("Precision: ", precision_score(y_test, y_pred_tree))
+print("Recall: ", recall_score(y_test, y_pred_tree))
+print("\nClassification Report")
+print(classification_report(y_test, y_pred_tree))
+cm = confusion_matrix(y_test, y_pred_tree)
+print("\nConfusion Matrix")
+print(cm)
+
+#==============================================================================
+
+#IRIS Decision Tree
+
+#==============================================================================
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.tree import DecisionTreeClassifier, plot_tree
+from sklearn.metrics import accuracy_score, precision_score, recall_score, classification_report, confusion_matrix
+
+# Load dataset
+iris = load_iris()
+
+# Create DataFrame
+iris_df = pd.DataFrame(
+    data=np.c_[iris['data'], iris['target']],
+    columns=iris['feature_names'] + ['target']
+)
+
+# Keep only first two classes (0 = Setosa, 1 = Versicolor)
+binary_df = iris_df[iris_df['target'] < 2]
+
+X = binary_df.drop('target', axis=1)
+y = binary_df['target']
+
+# Train-test split
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+# Train Decision Tree
+decision_tree_model = DecisionTreeClassifier(random_state=42)
+decision_tree_model.fit(X_train, y_train)
+# Predictions
+y_pred = decision_tree_model.predict(X_test)
+# Evaluation
+print("Decision Tree Metrics")
+print("Accuracy:", accuracy_score(y_test, y_pred))
+print("Precision:", precision_score(y_test, y_pred))
+print("Recall:", recall_score(y_test, y_pred))
+
+print("\nClassification Report")
+print(classification_report(y_test, y_pred))
+
+print("Confusion Matrix")
+print(confusion_matrix(y_test, y_pred))
+
+# 🌳 Plot Decision Tree
+plt.figure(figsize=(12, 8))
+plot_tree(
+    decision_tree_model,
+    feature_names=X.columns,
+    class_names=['Setosa', 'Versicolor'],
+    filled=True,
+    rounded=True
+)
+plt.title("Decision Tree (Setosa vs Versicolor)")
+plt.show()
+
+#================================================================================
+
+#Diabetes Decision Tree
+
+#================================================================================
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.datasets import load_diabetes
+from sklearn.model_selection import train_test_split
+from sklearn.tree import DecisionTreeClassifier, plot_tree
+from sklearn.metrics import accuracy_score, precision_score, recall_score, classification_report, confusion_matrix
+
+# Load dataset
+diabetes = load_diabetes()
+
+# Create DataFrame
+diabetes_df = pd.DataFrame(
+    data=np.c_[diabetes['data'], diabetes['target']],
+    columns=diabetes['feature_names'] + ['target']
+)
+
+# Convert regression target into binary classification
+# 1 = above median, 0 = below or equal median
+median_value = diabetes_df['target'].median()
+diabetes_df['target'] = (diabetes_df['target'] > median_value).astype(int)
+
+X = diabetes_df.drop('target', axis=1)
+y = diabetes_df['target']
+
+# Train-test split
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+# 🌳 Train Decision Tree
+#decision_tree_model = DecisionTreeClassifier(random_state=42)
+decision_tree_model = DecisionTreeClassifier(max_depth=3, random_state=42)
+decision_tree_model.fit(X_train, y_train)
+
+# Predictions
+y_pred = decision_tree_model.predict(X_test)
+
+# Evaluation
+print("Decision Tree Metrics")
+print("Accuracy:", accuracy_score(y_test, y_pred))
+print("Precision:", precision_score(y_test, y_pred))
+print("Recall:", recall_score(y_test, y_pred))
+
+print("\nClassification Report")
+print(classification_report(y_test, y_pred))
+
+print("Confusion Matrix")
+print(confusion_matrix(y_test, y_pred))
+
+# 🌳 Plot Decision Tree
+plt.figure(figsize=(18, 10))
+plot_tree(
+    decision_tree_model,
+    feature_names=X.columns,
+    class_names=['Below_Median', 'Above_Median'],
+    filled=True,
+    rounded=True
+)
+
+plt.title("Decision Tree (Diabetes Dataset - Binary Classification)")
+plt.show()
+
+#========================================================================
+
+#Decision Tree - Iris Dataset (3 Classes)
+
+#==============================================================================
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.tree import DecisionTreeClassifier, plot_tree
+from sklearn.metrics import accuracy_score, precision_score, recall_score, classification_report, confusion_matrix
+
+# Load Iris dataset
+iris = load_iris()
+
+# Create DataFrame
+iris_df = pd.DataFrame(
+    data=np.c_[iris['data'], iris['target']],
+    columns=iris['feature_names'] + ['target']
+)
+
+print("Full Dataset:")
+print(iris_df.head())
+
+# Features and Target
+X = iris_df.drop('target', axis=1)
+y = iris_df['target']
+
+# Train-test split
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+# 🌳 Train Decision Tree
+decision_tree_model = DecisionTreeClassifier(random_state=42)
+decision_tree_model.fit(X_train, y_train)
+
+# Predictions
+y_pred = decision_tree_model.predict(X_test)
+
+# Evaluation
+print("\nDecision Tree Metrics")
+print("Accuracy:", accuracy_score(y_test, y_pred))
+print("Precision:", precision_score(y_test, y_pred, average='macro'))
+print("Recall:", recall_score(y_test, y_pred, average='macro'))
+
+print("\nClassification Report")
+print(classification_report(y_test, y_pred))
+
+print("Confusion Matrix")
+print(confusion_matrix(y_test, y_pred))
+
+# 🌳 Plot Decision Tree
+plt.figure(figsize=(15, 10))
+plot_tree(
+    decision_tree_model,
+    feature_names=X.columns,
+    class_names=iris.target_names,
+    filled=True,
+    rounded=True
+)
+
+plt.title("Decision Tree - Iris Dataset (3 Classes)")
+plt.show()
+#=======================================================================

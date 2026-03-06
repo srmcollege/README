@@ -1,0 +1,153 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
+import numpy as np
+
+# Load dataset
+dataset = pd.read_csv("/content/Add_sales.csv")
+print(dataset)
+
+# Independent & Dependent variables
+X = dataset.iloc[:, 0].values
+y = dataset.iloc[:, 1].values
+
+# Train-test split
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=1/3, random_state=0
+)
+
+# Model training
+regressor = LinearRegression()
+regressor.fit(X_train.reshape(-1, 1), y_train)
+
+# Predictions
+y_train_pred = regressor.predict(X_train.reshape(-1, 1))
+y_test_pred = regressor.predict(X_test.reshape(-1, 1))
+
+# Training set visualization
+plt.scatter(X_train, y_train, color='red')
+plt.plot(X_train, y_train_pred, color='blue')
+plt.title('Advertising Spend vs Sales (Training Set)')
+plt.xlabel('Advertising Spend')
+plt.ylabel('Sales')
+plt.show()
+
+# Test set visualization
+plt.scatter(X_test, y_test, color='red')
+plt.plot(X_test, y_test_pred, color='blue')
+plt.title('Advertising Spend vs Sales (Test Set)')
+plt.xlabel('Advertising Spend')
+plt.ylabel('Sales')
+plt.show()
+
+# Model coefficients
+print("Intercept:", regressor.intercept_)
+print("Coefficient:", regressor.coef_[0])
+
+# Model evaluation
+print("R2 Score:", r2_score(y_test, y_test_pred))
+print("MAE:", mean_absolute_error(y_test, y_test_pred))
+print("MSE:", mean_squared_error(y_test, y_test_pred))
+print("RMSE:", np.sqrt(mean_squared_error(y_test, y_test_pred)))
+
+# User input prediction
+ad_spend = float(input("Enter Advertising Spend: "))
+sales_pred = regressor.predict([[ad_spend]])
+print("Predicted Sales:", sales_pred[0])
+
+
+===========================================================================================
+
+import pandas as pd
+from sklearn.linear_model import LinearRegression
+
+# Load dataset
+df = pd.read_csv("/content/car_prices.csv")
+print(df)
+
+# Independent & Dependent variables
+X = df[['Year', 'Area']]
+y = df['Price']
+
+# Model training
+reg = LinearRegression()
+reg.fit(X, y)
+
+# Prediction
+year = int(input("Enter Year: "))
+area = int(input("Enter Area: "))
+price = reg.predict([[year, area]])
+
+print("Predicted Car Price:", price[0])
+
+============================================================================================
+
+
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import r2_score, mean_squared_error
+
+# Sample dataset
+data = {
+    "Hours_Studied": [1, 2, 3, 4, 5, 6, 7],
+    "Final_Score": [35, 40, 50, 55, 65, 70, 80]
+}
+
+df = pd.DataFrame(data)
+
+X = df[["Hours_Studied"]]
+y = df["Final_Score"]
+
+model = LinearRegression()
+model.fit(X, y)
+
+y_pred = model.predict(X)
+
+# Coefficients
+print("Slope (m):", model.coef_[0])
+print("Intercept (c):", model.intercept_)
+
+# Evaluation
+print("R2 Score:", r2_score(y, y_pred))
+print("MSE:", mean_squared_error(y, y_pred))
+
+# Visualization
+plt.scatter(X, y)
+plt.plot(X, y_pred)
+plt.xlabel("Hours Studied")
+plt.ylabel("Final Score")
+plt.title("Simple Linear Regression")
+plt.show()
+
+
+============================================================================================
+
+
+# Multiple Linear Regression dataset
+data = {
+    "Hours_Studied": [2, 4, 6, 8, 10],
+    "Attendance": [70, 75, 80, 85, 90],
+    "Previous_Score": [50, 55, 60, 65, 70],
+    "Final_Score": [55, 65, 75, 85, 95]
+}
+
+df = pd.DataFrame(data)
+
+X = df[["Hours_Studied", "Attendance", "Previous_Score"]]
+y = df["Final_Score"]
+
+model = LinearRegression()
+model.fit(X, y)
+
+y_pred = model.predict(X)
+
+print("Coefficients:", model.coef_)
+print("Intercept:", model.intercept_)
+print("R2 Score:", r2_score(y, y_pred))
+
+
+============================================================================================

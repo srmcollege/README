@@ -1,0 +1,22 @@
+[
+  {
+    "rollNo": 101,
+    "name": "Shreyas",
+    "address": "Mumbai, Maharashtra"
+  },
+  {
+    "rollNo": 102,
+    "name": " Atharv",
+    "address": "Pune, Maharashtra"
+  },
+  {
+    "rollNo": 103,
+    "name": "Virat",
+    "address": "Nagpur, Maharashtra"
+  },
+  {
+    "rollNo": 104,
+    "name": "Rohit",
+    "address": "Delhi, India"
+  }
+]

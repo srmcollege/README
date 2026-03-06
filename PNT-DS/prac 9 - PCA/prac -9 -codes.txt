@@ -1,0 +1,78 @@
+#iris dataset
+#=================================================================
+
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.datasets import load_iris
+from sklearn.preprocessing import StandardScaler
+from sklearn.decomposition import PCA
+iris=load_iris()
+iris_df=pd.DataFrame(data=np.c_[iris['data'],iris['target']],columns=iris['feature_names']+['target'])
+x=iris_df.drop('target',axis=1)
+y=iris_df['target']
+scaler=StandardScaler()
+x_scaled=scaler.fit_transform(x)
+pca=PCA()
+x_pca=pca.fit_transform(x_scaled)
+explaine_variance_radio =pca.explained_variance_ratio_
+print(explaine_variance_radio)
+plt.figure(figsize=(8,6))
+plt.plot(np.cumsum(explaine_variance_radio),marker='o',linestyle='--')
+plt.title('Explaine Variance Radio')
+plt.xlabel('number of principal components')
+plt.ylabel('cummulative explained variance radio')
+plt.show()
+cumul_explaine_variance_radio=np.cumsum(explaine_variance_radio)
+n_components=np.argmax(cumul_explaine_variance_radio>=0.95)+1
+print('number of principal components to keep:',n_components)
+pca=PCA(n_components=n_components)
+x_pca=pca.fit_transform(x_scaled)
+
+plt.figure(figsize=(8,6))
+plt.scatter(x_pca[:,0],x_pca[:,1],c=y,cmap='viridis',s=50,alpha=0.5)
+plt.title('data is reduced dimenational space')
+plt.xlabel('principal component 1')
+plt.ylabel('principal component 2')
+plt.colorbar(label='target')
+plt.show()
+#=============================================================================
+
+#Student dataset
+
+#================================================================================
+
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.preprocessing import StandardScaler
+from sklearn.decomposition import PCA
+iris_df = pd.read_csv("/content/student_data.csv")
+x = iris_df.iloc[:, 1:6]   
+y = iris_df.iloc[:, -1] 
+scaler = StandardScaler()
+x_scaled = scaler.fit_transform(x)
+pca = PCA()
+x_pca = pca.fit_transform(x_scaled)
+explaine_variance_radio = pca.explained_variance_ratio_
+print("Explained Variance Ratio:\n", explaine_variance_radio)
+plt.figure(figsize=(8,6))
+plt.plot(np.cumsum(explaine_variance_radio), marker='o', linestyle='--')
+plt.title('Explained Variance Ratio')
+plt.xlabel('Number of Principal Components')
+plt.ylabel('Cumulative Explained Variance Ratio')
+plt.grid()
+plt.show()
+cumul_explaine_variance_radio = np.cumsum(explaine_variance_radio)
+n_components = max(2, np.argmax(cumul_explaine_variance_radio >= 0.95) + 1)
+print('Number of principal components to keep:', n_components)
+pca = PCA(n_components=n_components)
+x_pca = pca.fit_transform(x_scaled)
+plt.figure(figsize=(8,6))
+plt.scatter(x_pca[:,0], x_pca[:,1], c=y, cmap='viridis', s=50, alpha=0.7)
+plt.title('Data in Reduced Dimensional Space')
+plt.xlabel('Principal Component 1')
+plt.ylabel('Principal Component 2')
+plt.colorbar(label='Percentage')
+plt.grid()
+plt.show()

@@ -1,0 +1,92 @@
+#Install required libraries
+import pandas as pd
+
+#read csv file
+df = pd.read_csv('/content/iris.csv')
+print(df)
+
+====================================================================================
+#read json file
+df1 = pd.read_json('/content/student-data.json')
+print(df1)
+====================================================================================
+#Transpose data Frame
+df_transpose = df1. transpose()
+print(df_transpose)
+
+====================================================================================
+
+#Install required libraries
+import pandas as pd
+
+#read csv file
+data = pd.read_csv('/titanic.csv')
+print(data)
+
+#Fill misssing value using fillna function
+data1 = data.fillna(value = 0)
+print(data1)
+
+====================================================================================
+
+#Filtering
+#Install required library
+import pandas as pd
+#read csv file
+df = pd.read_csv('/iris.csv')
+print(df)
+
+#Filtering datasets on condition
+setosa = df[df['variety' ] == 'Setosa' ]
+print(setosa)
+
+====================================================================================
+
+#Sorting
+#Install required library
+import pandas as pd
+
+#read csv file
+df = pd.read_csv("/iris.csv")
+print(df)
+
+#Sorting datasets
+sorted_iris = df.sort_values(by='sepal.length', ascending=True)
+print(sorted_iris)
+
+====================================================================================
+#Grouping
+#Install required library.
+import pandas as pd
+
+#read csv file
+df=pd.read_csv('/iris.csv')
+print(df)
+
+#Sorting datsets
+group= df.groupby ('variety' ).mean()
+print(group)
+====================================================================================
+#Outlier
+import pandas as pd
+import matplotlib.pyplot as plt
+#Load dataset
+df = pd.read_csv('/content/student-dataset.csv'); print (df)
+#select the column for outliner detection
+data=df['english.grade']
+#Draw boxplot
+plt.boxplot(data)
+plt.title("BoxPlot for Percentage (Outlier Detection)")
+plt.ylabel("Percentage")
+plt.show()
+====================================================================================
+import pandas as pd
+df = pd.read_csv('/content/iris.csv')
+print(df)
+df.head(10)
+print(df)
+df.dropna(inplace=True)
+print(df)
+
+====================================================================================
+
